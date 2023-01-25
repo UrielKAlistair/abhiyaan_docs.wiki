@@ -1,4 +1,6 @@
-First power the vehicle, and connect your device to the wifi.  
+## Connecting to the vehicle
+
+First power the vehicle, and connect your device to its wifi.  
 
 `ssh username@vehicleip`
 
