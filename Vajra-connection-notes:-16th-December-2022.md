@@ -1,5 +1,3 @@
-# Vajra connection notes: 16th December 2022
-
 First power the vehicle, and connect your device to the wifi.  
 
 `ssh username@vehicleip`
