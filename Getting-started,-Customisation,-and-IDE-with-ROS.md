@@ -26,11 +26,20 @@ Here are some of the aliases I like to use:
 alias buildthis="catkin_make;source ./devel/setup.zsh;"  
 alias sourcethis="source ./devel/setup.zsh"  
 
-BOT_UNAME=abhiyaan2  
-BOT_IP=192.168.0.104  
 
+BOT_UNAME=ubuntu  
+BOT_IP=192.168.0.100  
+
+#ssh into the vehicle
+alias bot_ssh="ssh ${BOT_UNAME}@${BOT_IP}"
+
+#access the vehicle's ROS network as a host device
 alias bot_ros="export ROS_HOSTAME=$(hostname -I | head -c -2 -); export ROS_MASTER_URI=http://${BOT_IP}:11311;"  
-alias bot_mount="sshfs ${BOT_UNAME}@${BOT_IP}:./rosserial_ws ~/rpi/mnt"  
+
+#mounts the path passed as an argument to ~/rpi/mnt
+bot_mount(){
+	sshfs ${BOT_UNAME}@${BOT_IP}:$1 ~/rpi/mnt  
+}
 
 
 #IDE Aliases  
