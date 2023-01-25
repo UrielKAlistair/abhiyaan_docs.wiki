@@ -1,3 +1,6 @@
+Note: These notes were made on 16th December 2022, when I was working with Vajra, a SPEC 1 vehicle, later renamed to Vikram (cringe m8)
+The things discussed here hold in general, not just for vajra; You'll just have to change some shell variable values, and you'll be all set.
+
 ## Connecting to the vehicle
 
 First power the vehicle, and connect your device to its wifi.  
