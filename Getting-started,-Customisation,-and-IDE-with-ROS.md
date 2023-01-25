@@ -77,4 +77,9 @@ First, add all ROS packages by adding this path: /opt/ros/noetic/lib/python3/dis
 
 Next, to configure this interpreter for a particular workspace you are in, add this: <path to ws>/devel/lib/python3/dist-packages  
 This becomes very crucial when the workspace is at the vehicle level and you have so many packages working together.  
-Although you can add multiple workspaces to the same interpreter in this manner, please don't. Make a workspace interpreter whenever needed. It's just a list of paths you're changing, not much of an overhead.  
+Although you can add multiple workspaces to the same interpreter in this manner, please don't. Make a workspace interpreter whenever needed. It's just a list of paths you're changing, not much of an overhead.
+
+## Time issues
+
+On dual booting Ubuntu on my system, I noticed that my windows time went out of sync. What's happening is that Ubuntu is storing time on the system clock every time it boots up in UTC, and then shifts it in software based on time zone to the local time before displaying. Windows likes to store the local time directly in the electronics. I freaked out and replaced my CMOS battery like a moron and got so confused when nothing changed. :|
+To fix this simply run `timedatectl set-local-rtc 1` on ubuntu.  
