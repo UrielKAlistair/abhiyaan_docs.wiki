@@ -1,6 +1,20 @@
 Note: These notes were made on 16th December 2022, when I was working with Vajra, a SPEC 1 vehicle, later renamed to Vikram (cringe m8)
 The things discussed here hold in general, not just for vajra; You'll just have to change some shell variable values, and you'll be all set.
 
+## Quick Access for Aliases
+```
+#ssh into the vehicle
+alias bot_ssh="ssh ${BOT_UNAME}@${BOT_IP}"
+
+#access the vehicle's ROS network as a host device
+alias bot_ros="export ROS_HOSTAME=$(hostname -I | head -c -2 -); export ROS_MASTER_URI=http://${BOT_IP}:11311;"  
+
+#mounts the path passed as an argument to ~/rpi/mnt
+bot_mount(){
+	sshfs ${BOT_UNAME}@${BOT_IP}:$1 ~/rpi/mnt  
+}
+```
+
 ## Connecting to the vehicle
 
 First power the vehicle, and connect your device to its wifi.  
@@ -35,20 +49,14 @@ This lets you access the rostopics published on the vehicle, from your laptop. I
 
 `export ROS_HOSTAME=<Vajra_ip>;`
 
-Add this command to the .shellrc on the vehicle if it isn't already there):  
+Add this command to the .shellrc on the vehicle if it isn't already there:  
 `export ROS_HOSTAME=<Bot_ip>;roscore`
 
 ### On Laptop
 
 `export ROS_HOSTAME=<Laptop_ip>; export ROS_MASTER_URI=http://<Vajra_ip>:11311;`
 
-add this to your laptop .shellrc:
-```
-BOT_UNAME=abhiyaan2  
-BOT_IP=192.168.0.104  
-
-alias bot_ros="export ROS_HOSTAME=$(hostname -I | head -c -2 -); export ROS_MASTER_URI=http://${BOT_IP}:11311;"  
-``` 
+preferably, add this as an alias to your laptop's .shellrc as mentioned at the start.
 
 ## IDE on vajra
 
@@ -59,11 +67,10 @@ Run
 
 Make a mount folder, and keep that as your destination. The path on the vehicle can be a workspace you're using. This command mounts the target folder as a folder on your computer without copying anything. It lets you access the vehicle as though it were a folder on your machine. Opening the IDE's project on the mount folder let's you seamlessly use any IDE directly on the vehicle's files.
 
-alias this to get started faster. You must've declared the bot_ip and uname variables earlier.  
-alias bot_mount="sshfs ${BOT_UNAME}@${BOT_IP}:./rosserial_ws ~/rpi/mnt"    
-Here, I've made a mount folder in ~/rpi. You must not open mnt with the ide, since that will create .idea files on the vehicle. (inside the mnt folder)  
+alias/make a shell function out of this to get started faster as mentioned at the top.
+In that shell function, I've made a mount folder in ~/rpi. You must not open mnt with the ide, since that will create .idea files on the vehicle. (inside the mnt folder)  
 The very reason I've made two dummy folders, rpi and mnt, is because I'll open rpi as the project, and the entire mount will be my project with no issues.  
-In that alias, I've mounted the workspace we were using primarily. Change that in your alias, or even better, make it a shell variable. Don't mount the entire rpi inside the mnt, typically doesn't go too well, given pycharm will try to index everything. 
+Don't mount the entire rpi inside the mnt, typically doesn't go too well, given pycharm will try to index everything. 
 
 ## Time issues
 
