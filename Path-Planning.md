@@ -1,6 +1,6 @@
 This is a high level overview of how we plan the path of the vehicle autonomously. Most of it's well conveyed in the Shaastra workshop we made in my year, so if that resource is available, do check it out.(2023 Jan) 
 
-![Flowchart](Images/PlanningFlow.png?raw=true "Title")
+![Flowchart](For Newbies/Images/PlanningFlow.png?raw=true "Title")
 
 For the uninitiated, we create a grid of voxels (3D pixels) and assign to each a cost based on the occupancy of that cell. The vehicle will incur that cost should it attempt to travel through that cell. Given a start and an end, we can treat this like a graph theory problem, and use dijkstra's algorithm to navigate by finding the path of the least cost. There are other algorithms to navigate, but that is what the planning level is all about.  
 
