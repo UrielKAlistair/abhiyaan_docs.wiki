@@ -57,7 +57,7 @@ The vehicles we use have limited storage and processing capabilities. Because of
 Run   
 `sshfs username@vehicleip:path destinationpath`  
 
-Make a mount folder, and keep that as your destination. The path on the vehicle can be a worskspace you're using. This command mounts the target folder as a folder on your computer without copying anything. It lets you access the vehicle as though it were a folder on your machine. Opening the IDE's project on the mount folder let's you seemlessly use any IDE directly on the vehicle's files.
+Make a mount folder, and keep that as your destination. The path on the vehicle can be a workspace you're using. This command mounts the target folder as a folder on your computer without copying anything. It lets you access the vehicle as though it were a folder on your machine. Opening the IDE's project on the mount folder let's you seamlessly use any IDE directly on the vehicle's files.
 
 alias this to get started faster. You must've declared the bot_ip and uname variables earlier.  
 alias bot_mount="sshfs ${BOT_UNAME}@${BOT_IP}:./rosserial_ws ~/rpi/mnt"    
