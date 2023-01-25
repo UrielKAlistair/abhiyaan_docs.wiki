@@ -6,3 +6,4 @@ It also goes into a little bit of theory every future member should be accustome
 
 Feel free to suggest edits/contribute! Hope this helps!
  
+You may also want to check out the spiritual predecessor: https://github.com/nocoinman/abhiyaan-diaries
