@@ -1,5 +1,5 @@
-Note: These notes were made on 16th December 2022, when I was working with Vajra, a SPEC 1 vehicle, later renamed to Vikram (cringe m8)
-The things discussed here hold in general, not just for vajra; You'll just have to change some shell variable values, and you'll be all set.
+Note: These notes were made on 16th December 2022, when I was working with Vajra, a SPEC 1 vehicle, later renamed to Vikram (cringe max)
+The things discussed here hold in general, not just for vajra; You'll just have to change some variable values, and you'll be all set.
 
 ## Quick Access for Aliases
 ```
@@ -7,13 +7,22 @@ The things discussed here hold in general, not just for vajra; You'll just have 
 alias bot_ssh="ssh ${BOT_UNAME}@${BOT_IP}"
 
 #access the vehicle's ROS network as a host device
-alias bot_ros="export ROS_HOSTAME=$(hostname -I | head -c -2 -); export ROS_MASTER_URI=http://${BOT_IP}:11311;"  
+alias bot_ros="export ROS_HOSTAME=$(hostname -I | cut -d ' ' f 1); export ROS_MASTER_URI=http://${BOT_IP}:11311;"  
 
 #mounts the path passed as an argument to ~/rpi/mnt
 bot_mount(){
 	sshfs ${BOT_UNAME}@${BOT_IP}:$1 ~/rpi/mnt  
 }
 ```
+These were my old aliases. One very important note: people use $(hostname -I | head -c -2 -) all the time to get the hostname.
+Please stop. If the IP is 192.168.0.4 where the last number is 1 digit, then there are 2 blank spaces given by the hostname command. TO cut those off, the last 2 characters (-c) are being discarded by the head command.
+Madness.
+Not only is it possible that the last digit has more than 1 digit, it may happen that hostname -I returns several space separated addresses.
+That's why I've cut it as space delimited data (-d) and took the first field (-f)
+I've already spent an hour debugging and found this piece of crap as the issue. Kindly do not suffer the same fate.
+
+That aside, I was connecting to so many different things I got fed up and made shell functions for these jobs:
+
 
 ## Connecting to the vehicle
 
