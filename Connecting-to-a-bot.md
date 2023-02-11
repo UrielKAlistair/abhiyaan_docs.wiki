@@ -23,6 +23,71 @@ I've already spent an hour debugging and found this piece of crap as the issue. 
 
 That aside, I was connecting to so many different things I got fed up and made shell functions for these jobs:
 
+#ssh into the vehicle
+ssh_into(){
+	case $1 in
+	bolt_rpi)
+	BOT_UNAME=abhiyaan2; BOT_IP=192.168.0.4  
+	;;
+	cu)
+	BOT_UNAME=bolt; BOT_IP=192.168.0.100  
+	;;
+	vajra)
+	BOT_UNAME=ubuntu; BOT_IP=192.168.0.100  
+	;;
+	*)
+	echo 'Invalid target.'		
+	;;		
+	esac
+	echo "sshing into ${BOT_UNAME}@${BOT_IP}"
+	ssh ${BOT_UNAME}@${BOT_IP}
+}
+
+#access the vehicle's ROS network as a host device
+ros_master(){
+	case $1 in
+	bolt_rpi)
+	MASTER_IP=192.168.0.4  
+	;;
+	cu)
+	MASTER_IP=192.168.0.100  
+	;;
+	vajra)
+	MASTER_IP=192.168.0.100  
+	;;
+	*)
+	echo 'Invalid target.'		
+	return;
+	;;
+	esac
+	
+	export ROS_HOSTAME=$(hostname -I | cut -d ' ' -f 1); 
+	
+	echo "Connecting to ROS Master at ${MASTER_IP}"
+	export ROS_MASTER_URI=http://${MASTER_IP}:11311  
+}
+
+#mounts the path passed as an argument to ~/rpi/mnt
+bot_mount(){
+	case $1 in
+	bolt_rpi)
+	BOT_UNAME=abhiyaan2; BOT_IP=192.168.0.4  
+	;;
+	cu)
+	BOT_UNAME=bolt; BOT_IP=192.168.0.100  
+	;;
+	vajra)
+	BOT_UNAME=ubuntu; BOT_IP=192.168.0.100  
+	;;
+	*)
+	echo 'Invalid target.'		
+	return;
+	;;		
+	esac
+	echo "mount ${BOT_UNAME}@${BOT_IP}"
+
+	sshfs ${BOT_UNAME}@${BOT_IP}:$2 ~/rpi/mnt  
+}
 
 ## Connecting to the vehicle
 
