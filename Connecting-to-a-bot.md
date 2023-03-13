@@ -19,7 +19,7 @@ If you've already got an ssh key set up, (which you ought to have, for git) then
 
 Just replacing ssh with ssh-copy-id will copy your key to the target system and it will remember you. Thereafter, you can just use ssh and not have to enter a password.
 
-Alternatively, go to ~/.ssh and copy your public key. Paste it inside the ~/.ssh/known_hosts file in the target system. This is exactly what the copy id command does, but in some extreme cases when the copy id command is not able to do the job, use this manual method.
+Alternatively, go to ~/.ssh and copy your public key. Paste it inside the ~/.ssh/authorized_keys file in the target system. This is exactly what the copy id command does, but in some extreme cases when the copy id command is not able to do the job, use this manual method.
 
 If you have not already set up an ssh key to authenticate yourself, use Github's guidelines to make one. You can use the same key for all purposes, which I recommend, or alternatively, make as many keys as you like.
  
@@ -79,12 +79,11 @@ bot_mount(){
 }
 ```
 These were my old aliases. One very important note: people around here seem to use $(hostname -I | head -c -2 -) all the time to get the hostname.
-Please stop. Here is what it's try to do: Say the IP is 192.168.0.4, where the last number is 1 digit, instead of 3 digits, then there are 2 blank spaces given by the hostname command. TO cut those off, the last 2 characters (-c) are being discarded by the head command.
-Madness.
-Not only is it possible that the last number has more than 1 digit, it may happen that hostname -I returns several space separated addresses. That's why I've cut it as space delimited data (-d) and took the first field (-f)
+Please stop. Here is what it's trying to do: The hostname command gives a trailing space and a newline or something. To cut those off, the last 2 characters (-c) are being discarded by the head command. 
+A very sensible choice indeed, until you find that it may so happen that hostname -I returns several space separated addresses. That's why I've cut it as space delimited data (-d) and took the first field (-f)
 I've already spent an hour debugging things and found this piece of crap as the issue. Kindly do not suffer the same fate.
 
-That aside, I was connecting to so many different things I got fed up and made shell functions for these jobs:
+That aside, I was connecting to so many different things I got fed up and made shell functions instead of aliases for these jobs:
 
 ```
 #ssh into the vehicle.
@@ -101,6 +100,7 @@ ssh_into(){
 	;;
 	*)
 	echo 'Invalid target.'		
+        return;
 	;;		
 	esac
 	echo "sshing into ${BOT_UNAME}@${BOT_IP}"
